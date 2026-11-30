@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: umum-marketplace
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: "bash build.sh"
+    startCommand: "daphne -b 0.0.0.0 -p $PORT config.asgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+      - key: DJANGO_SETTINGS_MODULE
+        value: config.settings.production
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: USE_SQLITE_DEV
+        value: "True"
+      - key: DJANGO_ADMIN_URL
+        value: portal-manager-7x9q/
