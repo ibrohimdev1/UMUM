@@ -130,4 +130,78 @@
         </div>
     </div>
 </section>
+
+{% if not user.is_authenticated %}
+<!-- First-Visit Welcome Role Selector Modal (Xaridor vs Sotuvchi) -->
+<div class="modal fade" id="umumWelcomeRoleModal" tabindex="-1" aria-labelledby="umumWelcomeRoleLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 520px;">
+        <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+            <div class="modal-header border-0 text-white py-3 px-4" style="background: linear-gradient(135deg, #0a192f 0%, #111c2e 100%);">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="bg-warning text-dark rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 34px; height: 34px;">
+                        <i class="fas fa-store-alt"></i>
+                    </span>
+                    <div>
+                        <h5 class="modal-title fw-bold mb-0 fs-6" id="umumWelcomeRoleLabel">UMUM’ga xush kelibsiz!</h5>
+                        <small class="text-white-50" style="font-size: 11.5px;">Davom etish uchun rolingizni tanlang</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Yopish"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="row g-3">
+                    <div class="col-6">
+                        <button type="button" onclick="chooseVisitorRole('BUYER')" class="card h-100 w-100 p-3 text-center border-2 rounded-4 transition-hover bg-transparent" style="border-color: rgba(13, 110, 253, 0.35);">
+                            <div class="mx-auto mb-2 rounded-circle d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary" style="width: 56px; height: 56px; font-size: 22px;">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <h6 class="fw-bold mb-1">Xaridor (Oluvchi)</h6>
+                            <p class="small text-secondary mb-0" style="font-size: 11.5px;">E’lonlarni ko‘rish, qidirish va sotib olish</p>
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button type="button" onclick="chooseVisitorRole('SELLER')" class="card h-100 w-100 p-3 text-center border-2 rounded-4 transition-hover bg-transparent" style="border-color: rgba(255, 193, 7, 0.65);">
+                            <div class="mx-auto mb-2 rounded-circle d-inline-flex align-items-center justify-content-center bg-warning bg-opacity-25 text-warning" style="width: 56px; height: 56px; font-size: 22px;">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <h6 class="fw-bold mb-1">Sotuvchi</h6>
+                            <p class="small text-secondary mb-0" style="font-size: 11.5px;">O‘z mahsulot va xizmatlaringizni joylashtirish</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% if not user.is_authenticated %}
+<script>
+    function chooseVisitorRole(role) {
+        try { localStorage.setItem('umum_visitor_role', role); } catch (e) {}
+        const modalEl = document.getElementById('umumWelcomeRoleModal');
+        const modal = modalEl ? bootstrap.Modal.getInstance(modalEl) : null;
+        if (modal) modal.hide();
+
+        if (role === 'SELLER') {
+            window.location.href = "{% url 'auth_login' %}?role=SELLER";
+        }
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        try {
+            if (!localStorage.getItem('umum_visitor_role')) {
+                setTimeout(function() {
+                    const modalEl = document.getElementById('umumWelcomeRoleModal');
+                    if (modalEl) {
+                        new bootstrap.Modal(modalEl).show();
+                    }
+                }, 450);
+            }
+        } catch (e) {}
+    });
+</script>
+{% endif %}
 {% endblock %}

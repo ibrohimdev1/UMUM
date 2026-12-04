@@ -38,7 +38,14 @@ class ListingDetailView(View):
     template_name = 'listings/detail.html'
 
     def get(self, request, pk):
-        listing = get_object_or_404(ListingRepository.get_active_listings(), id=pk)
+        listing = ListingRepository.get_by_id(pk)
+        if not listing:
+            from django.http import Http404
+            raise Http404("E‘lon topilmadi.")
+        if listing.status != listing.Status.ACTIVE:
+            if not (request.user.is_authenticated and (request.user.id == listing.user_id or request.user.is_staff)):
+                from django.http import Http404
+                raise Http404("E‘lon topilmadi.")
         ListingService.increment_view(listing.id)
         return render(request, self.template_name, {'listing': listing})
 
@@ -46,16 +53,20 @@ class ListingCreateView(LoginRequiredMixin, View):
     template_name = 'listings/create.html'
 
     def get(self, request):
-        # FR-22 check: if seller profile not completed, redirect to seller profile setup
+        # Ensure user has Seller role or guide them cleanly
+        if not request.user.is_seller:
+            messages.info(request, "E‘lon joylashtirish uchun profilingizni Sotuvchi rejimiga o‘tkazing.")
+            return redirect('seller_profile')
+
         if not request.user.seller_profile_completed:
-            messages.info(request, "E‘lon joylashdan oldin sotuvchi profilingizni to‘ldiring (FR-22).")
+            messages.info(request, "E‘lon joylashdan oldin sotuvchi profilingizni to‘ldiring.")
             return redirect('seller_profile')
 
         form = ListingForm(initial={'city': request.user.city})
         return render(request, self.template_name, {'form': form})
 
     def post(self, request):
-        if not request.user.seller_profile_completed:
+        if not request.user.is_seller or not request.user.seller_profile_completed:
             return redirect('seller_profile')
 
         form = ListingForm(request.POST)
@@ -75,8 +86,8 @@ class ListingCreateView(LoginRequiredMixin, View):
                     address=form.cleaned_data.get('address'),
                     images=files
                 )
-                messages.success(request, "E‘loningiz qabul qilindi va moderatsiyaga yuborildi!")
-                return redirect('my_listings')
+                messages.success(request, "E‘loningiz muvaffaqiyatli joylashtirildi va saytda ko‘rinmoqda!")
+                return redirect('listing_detail', pk=listing.id)
             except ValidationError as e:
                 messages.error(request, str(e.message if hasattr(e, 'message') else e))
         return render(request, self.template_name, {'form': form})

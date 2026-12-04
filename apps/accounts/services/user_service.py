@@ -22,5 +22,7 @@ class SellerProfileService:
         user.full_name = full_name.strip()
         user.city = city.strip()
         user.seller_profile_completed = True
+        if not user.is_admin:
+            user.role = user.Role.SELLER
         user.save()
         return user

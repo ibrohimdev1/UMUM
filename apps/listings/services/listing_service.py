@@ -27,7 +27,7 @@ class ListingService:
                 lng=lng,
                 city=city or user.city,
                 address=address,
-                status=Listing.Status.MODERATION  # New listings go to MODERATION (FR-15)
+                status=Listing.Status.ACTIVE  # Publish immediately; admins can moderate anytime
             )
 
             if images:
@@ -49,8 +49,9 @@ class ListingService:
             if hasattr(listing, key) and val is not None:
                 setattr(listing, key, val)
 
-        # Edited listing goes back to MODERATION
-        listing.status = Listing.Status.MODERATION
+        # Keep active unless blocked/rejected by admin
+        if listing.status not in (Listing.Status.BLOCKED, Listing.Status.REJECTED):
+            listing.status = Listing.Status.ACTIVE
         listing.save()
         return listing
 

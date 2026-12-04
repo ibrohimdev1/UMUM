@@ -187,12 +187,40 @@
 
                     {% if user.is_authenticated %}
                         <div class="dropdown">
-                            <button class="btn btn-outline-light btn-sm rounded-pill dropdown-toggle px-3 py-2 fw-semibold text-nowrap d-inline-flex align-items-center" type="button" data-bs-toggle="dropdown" style="max-width: 190px;">
-                                <i class="fas fa-user-circle text-warning me-1"></i>
-                                <span class="d-inline-block text-truncate" style="max-width: 125px;">{{ user.full_name|default:user.phone }}</span>
+                            <button class="btn btn-outline-light btn-sm rounded-pill dropdown-toggle px-3 py-2 fw-semibold text-nowrap d-inline-flex align-items-center" type="button" data-bs-toggle="dropdown" style="max-width: 225px;">
+                                <i class="fas {% if user.is_seller %}fa-store text-warning{% else %}fa-shopping-bag text-info{% endif %} me-1"></i>
+                                <span class="d-inline-block text-truncate" style="max-width: 115px;">{{ user.full_name|default:user.phone }}</span>
+                                <span class="badge {% if user.is_seller %}bg-warning text-dark{% else %}bg-info text-dark{% endif %} rounded-pill ms-1 d-none d-xl-inline-block" style="font-size: 0.65rem;">{{ user.role_label }}</span>
                             </button>
                             <ul class="dropdown-menu dropdown-menu-end shadow">
-                                <li><a class="dropdown-item" href="{% url 'my_listings' %}"><i class="fas fa-list-ul me-2 text-primary"></i>{{ t.nav_my_listings }}</a></li>
+                                <li class="px-3 py-2 border-bottom">
+                                    <div class="small text-muted" style="font-size: 0.72rem;">Joriy rolingiz:</div>
+                                    <div class="fw-bold small">
+                                        <i class="fas {% if user.is_seller %}fa-store text-warning{% else %}fa-shopping-bag text-info{% endif %} me-1"></i>
+                                        {{ user.role_label }}
+                                    </div>
+                                </li>
+                                {% if not user.is_admin %}
+                                    <li>
+                                        <form action="{% url 'auth_switch_role' %}" method="post" class="m-0">
+                                            {% csrf_token %}
+                                            {% if user.is_seller %}
+                                                <input type="hidden" name="role" value="BUYER">
+                                                <button type="submit" class="dropdown-item">
+                                                    <i class="fas fa-exchange-alt me-2 text-info"></i>Xaridor rejimiga o‘tish
+                                                </button>
+                                            {% else %}
+                                                <input type="hidden" name="role" value="SELLER">
+                                                <button type="submit" class="dropdown-item">
+                                                    <i class="fas fa-exchange-alt me-2 text-warning"></i>Sotuvchi rejimiga o‘tish
+                                                </button>
+                                            {% endif %}
+                                        </form>
+                                    </li>
+                                {% endif %}
+                                {% if user.is_seller %}
+                                    <li><a class="dropdown-item" href="{% url 'my_listings' %}"><i class="fas fa-list-ul me-2 text-primary"></i>{{ t.nav_my_listings }}</a></li>
+                                {% endif %}
                                 <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="fas fa-id-card me-2 text-info"></i>{{ t.nav_profile }}</a></li>
                                 {% if user.is_staff %}
                                     <li><a class="dropdown-item text-danger fw-bold" href="{% url 'admin:index' %}"><i class="fas fa-shield-alt me-2"></i>{{ t.nav_admin }}</a></li>
@@ -207,10 +235,21 @@
                         </a>
                     {% endif %}
 
-                    <!-- Post Ad Button -->
-                    <a href="{% url 'listing_create' %}" class="btn btn-warning btn-sm rounded-pill px-3 py-2 fw-bold text-dark shadow-sm text-nowrap btn-shimmer">
-                        <i class="fas fa-plus-circle me-1"></i> {{ t.nav_post_ad }}
-                    </a>
+                    <!-- Post Ad Button (Sellers & Guests) or Become Seller (Buyers) -->
+                    {% if user.is_authenticated and not user.is_seller %}
+                        <form action="{% url 'auth_switch_role' %}" method="post" class="m-0">
+                            {% csrf_token %}
+                            <input type="hidden" name="role" value="SELLER">
+                            <input type="hidden" name="next" value="{% url 'listing_create' %}">
+                            <button type="submit" class="btn btn-warning btn-sm rounded-pill px-3 py-2 fw-bold text-dark shadow-sm text-nowrap btn-shimmer">
+                                <i class="fas fa-store me-1"></i> Sotuvchi bo‘lish
+                            </button>
+                        </form>
+                    {% else %}
+                        <a href="{% url 'listing_create' %}" class="btn btn-warning btn-sm rounded-pill px-3 py-2 fw-bold text-dark shadow-sm text-nowrap btn-shimmer">
+                            <i class="fas fa-plus-circle me-1"></i> {{ t.nav_post_ad }}
+                        </a>
+                    {% endif %}
                 </div>
             </div>
         </div>
