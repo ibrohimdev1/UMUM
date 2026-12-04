@@ -1,10 +1,10 @@
 <div class="card h-100 border-0 shadow-sm rounded-3 overflow-hidden listing-card transition-hover">
-    <div class="position-relative">
+    <div class="position-relative listing-img-wrap">
         <!-- AKSIYA (Promo Ticket Badge) -->
         {% include 'components/aksiya_badge.html' %}
 
-        <a href="{% url 'listing_detail' listing.id %}" class="text-decoration-none">
-            <img src="{{ listing.primary_image_url }}" class="card-img-top listing-img-thumb" alt="{{ listing.title }}" onerror="this.src='/static/images/no-image.svg'">
+        <a href="{% url 'listing_detail' listing.id %}" class="text-decoration-none d-block overflow-hidden">
+            <img src="{{ listing.primary_image_url }}" class="card-img-top listing-img-thumb" alt="{{ listing.title }}" loading="lazy" onerror="this.src='/static/images/no-image.svg'">
         </a>
         <span class="badge bg-primary position-absolute bottom-0 start-0 m-2 px-2 py-1 fs-7 shadow-sm">
             {{ listing.category.name }}
@@ -12,7 +12,7 @@
         {% if user.is_authenticated %}
             <form action="{% url 'favorite_toggle' listing.id %}" method="post" class="position-absolute top-0 end-0 m-2" style="z-index: 6;">
                 {% csrf_token %}
-                <button type="submit" class="btn btn-sm btn-light rounded-circle shadow-sm p-2 text-danger">
+                <button type="submit" class="btn btn-sm btn-light rounded-circle shadow-sm p-2 text-danger listing-fav-btn">
                     <i class="fas fa-heart"></i>
                 </button>
             </form>

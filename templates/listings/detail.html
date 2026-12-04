@@ -15,7 +15,7 @@
 
     <div class="row g-4">
         <!-- Main details -->
-        <div class="col-lg-8">
+        <div class="col-lg-8 umum-reveal">
             <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
                 <!-- Image Slider -->
                 <div id="listingCarousel" class="carousel slide rounded-3 overflow-hidden mb-4 bg-dark text-center position-relative" data-bs-ride="carousel">
@@ -78,9 +78,9 @@
         </div>
 
         <!-- Sidebar Actions & Seller Info -->
-        <div class="col-lg-4">
+        <div class="col-lg-4 umum-reveal" data-delay="120">
             <!-- Price and Buy Card -->
-            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 sticky-top" style="top: 80px;">
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4 sticky-top" style="top: 90px;">
                 {% if listing.is_promotion %}
                     <div class="mb-2">
                         <span class="badge rounded-pill px-3 py-1 fw-bold text-white shadow-sm" style="background: #7000FF; font-size: 0.78rem; letter-spacing: 0.5px;">
@@ -95,7 +95,7 @@
 
                 <div class="d-grid gap-2 mb-4">
                     <!-- Buy via Payme -->
-                    <a href="{% url 'payment_checkout' listing.id %}" class="btn btn-success btn-lg fw-bold rounded-pill shadow-sm">
+                    <a href="{% url 'payment_checkout' listing.id %}" class="btn btn-success btn-lg fw-bold rounded-pill shadow-sm btn-shimmer">
                         <i class="fas fa-credit-card me-2"></i> Payme orqali sotib olish
                     </a>
 

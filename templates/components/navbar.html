@@ -27,7 +27,7 @@
         <div class="container-fluid px-3 px-xl-4">
             <!-- Brand Logo -->
             <a class="navbar-brand fw-bold fs-3 text-white d-flex align-items-center me-3 me-xl-4" href="{% url 'home' %}">
-                <span class="bg-warning text-dark rounded-circle d-inline-flex align-items-center justify-content-center me-2 shadow-sm" style="width: 38px; height: 38px;">
+                <span class="bg-warning text-dark rounded-circle d-inline-flex align-items-center justify-content-center me-2 shadow-sm brand-logo-icon" style="width: 38px; height: 38px;">
                     <i class="fas fa-store-alt fs-5"></i>
                 </span>
                 <span class="tracking-wide">UMUM</span>
@@ -102,7 +102,6 @@
                                     {{ unread_notifications_count }}
                                 </span>
                             {% endif %}
-                        </button>
                         </button>
                         <div class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-0 mt-2" aria-labelledby="notificationDropdown" style="width: 340px; border-radius: 14px; overflow: hidden; background: #ffffff;">
                             <!-- Panel Header -->
@@ -199,7 +198,7 @@
                     {% endif %}
 
                     <!-- Post Ad Button -->
-                    <a href="{% url 'listing_create' %}" class="btn btn-warning btn-sm rounded-pill px-3 py-2 fw-bold text-dark shadow-sm text-nowrap">
+                    <a href="{% url 'listing_create' %}" class="btn btn-warning btn-sm rounded-pill px-3 py-2 fw-bold text-dark shadow-sm text-nowrap btn-shimmer">
                         <i class="fas fa-plus-circle me-1"></i> {{ t.nav_post_ad }}
                     </a>
                 </div>

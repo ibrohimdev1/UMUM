@@ -1,8 +1,18 @@
-/* UMUM Marketplace Stylesheet */
+/* ==========================================================================
+   UMUM Marketplace Stylesheet — Design & Motion System
+   ========================================================================== */
 :root {
     --primary-color: #0d6efd;
     --primary-dark: #0a192f;
+    --navy-deep: #111c2e;
     --accent-yellow: #ffc107;
+    --accent-yellow-glow: rgba(255, 193, 7, 0.35);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -10,38 +20,111 @@ body {
     color: #2c3e50;
     margin: 0;
     padding: 0;
+    overflow-x: hidden;
 }
 
-/* Header & Translucent Navbar (TIU Style) */
+/* ==========================================================================
+   1. TOP SCROLL PROGRESS BAR
+   ========================================================================== */
+.umum-scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #ffc107 0%, #ff9800 50%, #0d6efd 100%);
+    z-index: 10000;
+    box-shadow: 0 0 10px rgba(255, 193, 7, 0.65);
+    transition: width 0.08s linear;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   2. HEADER & TRANSLUCENT NAVBAR (TIU Style + Scroll Morphing)
+   ========================================================================== */
 .header-wrapper {
-    position: absolute;
+    position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1050;
+    transition: transform 0.35s var(--ease-out-expo);
 }
 
 .top-bar {
-    background: rgba(5, 10, 20, 0.75);
-    backdrop-filter: blur(8px);
+    background: rgba(5, 10, 20, 0.82);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 0.82rem;
+    transition: max-height 0.35s var(--ease-out-expo), opacity 0.3s ease, padding 0.3s ease;
+    max-height: 44px;
+    overflow: hidden;
+}
+
+.header-wrapper.is-scrolled .top-bar {
+    max-height: 0;
+    opacity: 0;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom-color: transparent;
 }
 
 .main-navbar {
-    background: rgba(10, 20, 38, 0.65);
-    backdrop-filter: blur(12px);
+    background: rgba(10, 20, 38, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    transition: background 0.3s ease;
+    transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.3s ease;
 }
 
+.header-wrapper.is-scrolled .main-navbar {
+    background: rgba(10, 20, 38, 0.94);
+    box-shadow: 0 10px 30px rgba(5, 12, 26, 0.28);
+    border-bottom-color: rgba(255, 193, 7, 0.2);
+}
+
+.page-content-offset {
+    padding-top: 112px;
+}
+
+@media (max-width: 991.98px) {
+    .page-content-offset {
+        padding-top: 82px;
+    }
+}
+
+/* Brand Logo Micro-Interaction */
+.navbar-brand .brand-logo-icon {
+    transition: transform 0.4s var(--ease-spring), box-shadow 0.3s ease;
+}
+
+.navbar-brand:hover .brand-logo-icon {
+    transform: rotate(-10deg) scale(1.1);
+    box-shadow: 0 0 18px var(--accent-yellow-glow) !important;
+}
+
+/* Animated Underline on Nav Links */
 .main-navbar .nav-link {
+    position: relative;
     color: rgba(255, 255, 255, 0.9) !important;
     font-weight: 600;
     letter-spacing: 0.5px;
     font-size: 0.82rem;
     white-space: nowrap !important;
-    transition: color 0.2s ease, transform 0.2s ease;
+    transition: color 0.25s ease, transform 0.25s var(--ease-out-expo);
+}
+
+.main-navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 2px;
+    width: 0;
+    height: 2px;
+    background: var(--accent-yellow);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width 0.28s var(--ease-out-expo);
 }
 
 .main-navbar .nav-link:hover,
@@ -50,40 +133,163 @@ body {
     transform: translateY(-1px);
 }
 
-/* Fullscreen / Full-width Hero Section */
+.main-navbar .nav-link:hover::after,
+.main-navbar .nav-link.active::after {
+    width: 70%;
+}
+
+/* Navbar Icon Button Micro-Animations */
+.fav-btn,
+.notif-bell-btn {
+    transition: transform 0.28s var(--ease-spring), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.fav-btn:hover {
+    transform: scale(1.1);
+    background: rgba(220, 53, 69, 0.22) !important;
+    border-color: rgba(220, 53, 69, 0.7) !important;
+    box-shadow: 0 0 14px rgba(220, 53, 69, 0.35);
+}
+
+.fav-btn:hover i {
+    animation: umumHeartBeat 0.75s ease-in-out;
+    color: #ff6b81 !important;
+}
+
+.notif-bell-btn:hover {
+    transform: scale(1.1);
+    background: rgba(255, 193, 7, 0.2) !important;
+    border-color: rgba(255, 193, 7, 0.75) !important;
+    box-shadow: 0 0 14px rgba(255, 193, 7, 0.35);
+}
+
+.notif-bell-btn:hover i {
+    animation: umumBellRing 0.7s ease-in-out;
+    color: var(--accent-yellow) !important;
+}
+
+/* Dropdown Smooth Reveal */
+.dropdown-menu.show {
+    animation: umumDropdownIn 0.24s var(--ease-out-expo) both;
+    transform-origin: top right;
+}
+
+/* ==========================================================================
+   3. FULLSCREEN HERO SECTION + AMBIENT MOTION
+   ========================================================================== */
 .hero-fullscreen {
     position: relative;
-    min-height: 90vh;
+    min-height: 92vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding-top: 130px;
-    padding-bottom: 60px;
-    background: linear-gradient(180deg, rgba(8, 15, 30, 0.72) 0%, rgba(8, 15, 30, 0.85) 100%),
-                url('/static/images/hero-banner.jpg') center center / cover no-repeat;
-    background-attachment: scroll;
+    padding-top: 135px;
+    padding-bottom: 65px;
+    background-color: #080f1e;
     color: #ffffff;
     text-align: center;
     overflow: hidden;
 }
 
+/* Animated Ken Burns Hero Background */
+.hero-fullscreen::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    background: linear-gradient(180deg, rgba(8, 15, 30, 0.72) 0%, rgba(8, 15, 30, 0.86) 100%),
+                url('/static/images/hero-banner.jpg') center center / cover no-repeat;
+    animation: umumKenBurns 22s ease-in-out infinite alternate;
+    z-index: 0;
+    will-change: transform;
+}
+
+/* Subtle Ambient Floating Glow Orbs in Hero */
+.hero-ambient-orbs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.28;
+    will-change: transform;
+}
+
+.hero-orb-1 {
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, #ffc107 0%, transparent 70%);
+    top: 12%;
+    left: -80px;
+    animation: umumOrbFloat1 14s ease-in-out infinite alternate;
+}
+
+.hero-orb-2 {
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #0d6efd 0%, transparent 70%);
+    bottom: -100px;
+    right: -90px;
+    animation: umumOrbFloat2 17s ease-in-out infinite alternate;
+}
+
+.hero-orb-3 {
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, #38bdf8 0%, transparent 70%);
+    top: 25%;
+    right: 14%;
+    opacity: 0.18;
+    animation: umumOrbFloat1 12s ease-in-out infinite alternate-reverse;
+}
+
 .hero-content {
+    position: relative;
     z-index: 2;
     max-width: 900px;
+}
+
+/* Hero Floating Logo Emblem */
+.hero-logo-badge {
+    position: relative;
+    width: 86px;
+    height: 86px;
+    animation: umumFloatGentle 3.8s ease-in-out infinite, umumScaleFadeIn 0.7s var(--ease-out-expo) both;
+}
+
+.hero-logo-badge::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 193, 7, 0.55);
+    animation: umumPulseRing 2.6s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    pointer-events: none;
 }
 
 .hero-title {
     font-size: 3.5rem;
     font-weight: 800;
     letter-spacing: -0.5px;
-    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+    animation: umumHeroFadeUp 0.8s var(--ease-out-expo) 0.12s both;
 }
 
 .hero-subtitle {
     font-size: 1.25rem;
     color: rgba(255, 255, 255, 0.9);
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    animation: umumHeroFadeUp 0.8s var(--ease-out-expo) 0.24s both;
+}
+
+.hero-search-wrap {
+    animation: umumHeroFadeUp 0.85s var(--ease-out-expo) 0.36s both;
 }
 
 .hero-search-box {
@@ -91,6 +297,34 @@ body {
     border-radius: 50px;
     padding: 8px 12px;
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    border: 2px solid transparent;
+    transition: transform 0.3s var(--ease-out-expo), box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.hero-search-box:focus-within {
+    transform: translateY(-2px) scale(1.01);
+    border-color: var(--accent-yellow);
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.38), 0 0 0 5px rgba(255, 193, 7, 0.22);
+}
+
+.hero-search-box .form-control:focus {
+    box-shadow: none;
+}
+
+/* Hero Badges Stagger */
+.hero-badges-row .hero-feature-badge {
+    transition: transform 0.28s var(--ease-spring), background 0.25s ease, border-color 0.25s ease;
+    animation: umumHeroFadeUp 0.7s var(--ease-out-expo) both;
+}
+
+.hero-badges-row .hero-feature-badge:nth-child(1) { animation-delay: 0.46s; }
+.hero-badges-row .hero-feature-badge:nth-child(2) { animation-delay: 0.56s; }
+.hero-badges-row .hero-feature-badge:nth-child(3) { animation-delay: 0.66s; }
+
+.hero-badges-row .hero-feature-badge:hover {
+    transform: translateY(-4px) scale(1.04);
+    border-color: rgba(255, 193, 7, 0.65) !important;
+    background: rgba(17, 28, 46, 0.92) !important;
 }
 
 .hero-banner-preview {
@@ -105,21 +339,330 @@ body {
 /* Bouncing Down Arrow Indicator */
 .scroll-indicator {
     position: absolute;
-    bottom: 20px;
+    bottom: 22px;
     left: 50%;
     transform: translateX(-50%);
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 1.8rem;
-    animation: bounce 2s infinite;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.75rem;
+    animation: bounce 2.1s infinite;
     cursor: pointer;
     text-decoration: none;
     z-index: 2;
+    transition: color 0.25s ease;
 }
 
 .scroll-indicator:hover {
     color: var(--accent-yellow);
 }
 
+/* ==========================================================================
+   4. SHIMMER & TACTILE BUTTONS
+   ========================================================================== */
+.btn-shimmer {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease, filter 0.2s ease !important;
+}
+
+.btn-shimmer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+    transform: skewX(-20deg);
+    transition: left 0.65s var(--ease-out-expo);
+    pointer-events: none;
+}
+
+.btn-shimmer:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(255, 193, 7, 0.35) !important;
+}
+
+.btn-shimmer:hover::before {
+    left: 140%;
+}
+
+.btn-shimmer:active,
+.btn:active {
+    transform: scale(0.97);
+}
+
+.btn {
+    transition: transform 0.22s var(--ease-out-expo), box-shadow 0.22s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* ==========================================================================
+   5. CARDS, CATEGORIES & LISTING SHOWCASE ANIMATIONS
+   ========================================================================== */
+.transition-hover {
+    transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.3s ease;
+}
+
+.transition-hover:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 18px 36px rgba(10, 25, 47, 0.11) !important;
+}
+
+/* Listing Card Image Zoom & Polish */
+.listing-card {
+    border: 1px solid rgba(15, 23, 42, 0.05) !important;
+    background: #ffffff;
+}
+
+.listing-card:hover {
+    border-color: rgba(13, 110, 253, 0.22) !important;
+}
+
+.listing-img-wrap {
+    overflow: hidden;
+    position: relative;
+    background-color: #f1f5f9;
+}
+
+.listing-img-thumb {
+    height: 190px;
+    object-fit: cover;
+    width: 100%;
+    transition: transform 0.55s var(--ease-out-expo), filter 0.35s ease;
+    will-change: transform;
+}
+
+.listing-card:hover .listing-img-thumb {
+    transform: scale(1.075);
+}
+
+.listing-card .card-title {
+    transition: color 0.2s ease;
+}
+
+.listing-card:hover .card-title {
+    color: var(--primary-color) !important;
+}
+
+/* Listing Card Favorite Heart Button */
+.listing-fav-btn {
+    transition: transform 0.3s var(--ease-spring), background-color 0.25s ease, color 0.25s ease !important;
+}
+
+.listing-fav-btn:hover {
+    transform: scale(1.16);
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+}
+
+.listing-fav-btn:hover i {
+    animation: umumHeartBeat 0.65s ease-in-out;
+}
+
+/* Category Cards */
+.category-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.06) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.category-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(13, 110, 253, 0.05) 0%, rgba(255, 193, 7, 0.08) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.category-card:hover::before {
+    opacity: 1;
+}
+
+.category-card:hover {
+    background-color: #ffffff;
+    border-color: rgba(255, 193, 7, 0.55) !important;
+}
+
+.category-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: rgba(13, 110, 253, 0.08);
+    margin: 0 auto 12px;
+    transition: transform 0.38s var(--ease-spring), background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.category-card:hover .category-icon-wrap {
+    transform: translateY(-4px) scale(1.1) rotate(-5deg);
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+    color: #ffffff !important;
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.25);
+}
+
+.category-card:hover .category-icon-wrap i {
+    color: #ffffff !important;
+}
+
+/* Interactive Map Banner Motion */
+.map-banner-card {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 48%, #07224d 100%);
+    background-size: 200% 200%;
+    animation: umumGradientShift 10s ease infinite;
+    transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease;
+}
+
+.map-banner-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 42px rgba(13, 110, 253, 0.28) !important;
+}
+
+.map-banner-icon {
+    display: inline-block;
+    animation: umumFloatGentle 4.2s ease-in-out infinite;
+    transition: transform 0.4s var(--ease-spring), opacity 0.3s ease;
+}
+
+.map-banner-card:hover .map-banner-icon {
+    opacity: 0.45 !important;
+    transform: scale(1.1) rotate(4deg);
+}
+
+/* AKSIYA Promo Ticket Badge */
+.aksiya-badge-container {
+    transition: transform 0.28s var(--ease-spring), filter 0.25s ease;
+}
+
+.listing-card:hover .aksiya-badge-container {
+    transform: scale(1.08) rotate(-2deg);
+    filter: brightness(1.08);
+}
+
+.aksiya-ticket-svg {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* ==========================================================================
+   6. SCROLL-REVEAL SYSTEM (Progressive Enhancement)
+   ========================================================================== */
+.umum-reveal {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+    will-change: opacity, transform;
+}
+
+html.umum-anim-ready .umum-reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(28px);
+}
+
+html.umum-anim-ready .umum-reveal[data-reveal="left"]:not(.is-visible) {
+    transform: translateX(-28px);
+}
+
+html.umum-anim-ready .umum-reveal[data-reveal="right"]:not(.is-visible) {
+    transform: translateX(28px);
+}
+
+html.umum-anim-ready .umum-reveal[data-reveal="scale"]:not(.is-visible) {
+    transform: scale(0.93) translateY(16px);
+}
+
+html.umum-anim-ready .umum-reveal.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Flash Alerts Smooth Entrance */
+.umum-flash-stack {
+    position: fixed;
+    top: 108px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(680px, calc(100% - 32px));
+    z-index: 1045;
+    pointer-events: none;
+}
+
+.umum-flash-stack .alert {
+    pointer-events: auto;
+    border-radius: 14px;
+    border: none;
+}
+
+.alert {
+    animation: umumSlideDown 0.4s var(--ease-out-expo) both;
+}
+
+/* Auth Card Entrance */
+.auth-card {
+    animation: umumScaleFadeIn 0.55s var(--ease-out-expo) both;
+}
+
+/* Footer Links & Social Hover */
+footer a {
+    transition: color 0.22s ease, transform 0.22s var(--ease-out-expo);
+    display: inline-block;
+}
+
+footer a:hover {
+    color: var(--accent-yellow) !important;
+    transform: translateX(3px);
+}
+
+footer .social-icon-link:hover {
+    transform: translateY(-4px) scale(1.15);
+}
+
+/* ==========================================================================
+   7. BACK TO TOP FLOATING BUTTON (Left side, clear of AI Chatbot on right)
+   ========================================================================== */
+.umum-back-to-top {
+    position: fixed;
+    bottom: 26px;
+    left: 24px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 193, 7, 0.4);
+    background: rgba(17, 28, 46, 0.9);
+    color: var(--accent-yellow);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 22px rgba(10, 25, 47, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    z-index: 9990;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(18px) scale(0.85);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.35s var(--ease-spring), background 0.25s ease, color 0.25s ease;
+}
+
+.umum-back-to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.umum-back-to-top:hover {
+    background: var(--accent-yellow);
+    color: var(--navy-deep);
+    transform: translateY(-4px) scale(1.08);
+    box-shadow: 0 12px 26px rgba(255, 193, 7, 0.4);
+}
+
+/* ==========================================================================
+   8. KEYFRAMES
+   ========================================================================== */
 @keyframes bounce {
     0%, 20%, 50%, 80%, 100% {
         transform: translate(-50%, 0);
@@ -132,52 +675,156 @@ body {
     }
 }
 
-/* Other Cards */
-.transition-hover {
-    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+@keyframes umumHeroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.transition-hover:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08) !important;
+@keyframes umumScaleFadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.92) translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
 }
 
-.listing-img-thumb {
-    height: 190px;
-    object-fit: cover;
-    width: 100%;
+@keyframes umumSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.category-card {
-    background-color: #ffffff;
-    border: 1px solid rgba(0, 0, 0, 0.05);
+@keyframes umumDropdownIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
-.category-card:hover {
-    background-color: #f8f9fa;
+@keyframes umumFloatGentle {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
 }
 
-/* AKSIYA Promo Ticket Badge */
-.aksiya-badge-container {
-    transition: transform 0.2s ease, filter 0.2s ease;
+@keyframes umumPulseRing {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.85;
+    }
+    70% {
+        transform: scale(1.26);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.26);
+        opacity: 0;
+    }
 }
 
-.listing-card:hover .aksiya-badge-container {
-    transform: scale(1.06);
-    filter: brightness(1.08);
+@keyframes umumKenBurns {
+    0% {
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+    100% {
+        transform: scale(1.08) translate3d(-1.2%, -1%, 0);
+    }
 }
 
-.aksiya-ticket-svg {
-    display: inline-block;
-    vertical-align: middle;
+@keyframes umumOrbFloat1 {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(45px, 35px, 0) scale(1.15);
+    }
 }
 
+@keyframes umumOrbFloat2 {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    100% {
+        transform: translate3d(-50px, -30px, 0) scale(1.12);
+    }
+}
+
+@keyframes umumGradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes umumHeartBeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.28); }
+    50% { transform: scale(0.95); }
+    75% { transform: scale(1.18); }
+}
+
+@keyframes umumBellRing {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(16deg); }
+    40% { transform: rotate(-14deg); }
+    60% { transform: rotate(10deg); }
+    80% { transform: rotate(-6deg); }
+}
+
+/* ==========================================================================
+   9. RESPONSIVE & ACCESSIBILITY (PREFERS REDUCED MOTION)
+   ========================================================================== */
 @media (max-width: 768px) {
     .hero-title {
         font-size: 2.2rem;
     }
     .hero-fullscreen {
-        min-height: 80vh;
-        padding-top: 110px;
+        min-height: 82vh;
+        padding-top: 115px;
+    }
+    .umum-back-to-top {
+        bottom: 20px;
+        left: 16px;
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+    html.umum-anim-ready .umum-reveal:not(.is-visible) {
+        opacity: 1 !important;
+        transform: none !important;
     }
 }
