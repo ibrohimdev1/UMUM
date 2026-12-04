@@ -71,6 +71,16 @@
 
                 <!-- Right Actions (Clean, Balanced & Single-Line) -->
                 <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0 flex-nowrap">
+                    <!-- Dark / Light Mode Toggle Button -->
+                    <button type="button"
+                            id="umumThemeToggle"
+                            class="btn btn-outline-light btn-sm rounded-circle position-relative d-inline-flex align-items-center justify-content-center p-0 theme-toggle-btn"
+                            title="Tungi rejim"
+                            aria-label="Tungi rejimni yoqish"
+                            style="width: 38px; height: 38px; min-width: 38px; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.25);">
+                        <i class="fas fa-moon text-white fs-6" id="umumThemeIcon"></i>
+                    </button>
+
                     <!-- Favorites Heart Feature -->
                     <a href="{% url 'favorites_list' %}" 
                        class="btn btn-outline-light btn-sm rounded-circle position-relative d-inline-flex align-items-center justify-content-center p-0 fav-btn" 
@@ -103,7 +113,7 @@
                                 </span>
                             {% endif %}
                         </button>
-                        <div class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-0 mt-2" aria-labelledby="notificationDropdown" style="width: 340px; border-radius: 14px; overflow: hidden; background: #ffffff;">
+                        <div class="dropdown-menu dropdown-menu-end shadow-lg border-0 p-0 mt-2 notif-dropdown-menu" aria-labelledby="notificationDropdown" style="width: 340px; border-radius: 14px; overflow: hidden;">
                             <!-- Panel Header -->
                             <div class="d-flex justify-content-between align-items-center px-3 py-2 border-bottom" style="background: #0f1e36; color: #ffffff;">
                                 <div class="d-flex align-items-center gap-2">

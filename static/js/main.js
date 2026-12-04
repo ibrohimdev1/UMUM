@@ -8,6 +8,7 @@
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     document.addEventListener('DOMContentLoaded', function () {
+        initThemeToggle();
         initActiveNavLink();
         initScrollProgressAndNavbar();
         initBackToTop();
@@ -17,6 +18,60 @@
             initHeroSubtleParallax();
         }
     });
+
+    /**
+     * 0. Dark / Light Theme Toggle with LocalStorage Persistence
+     */
+    function initThemeToggle() {
+        const toggleBtn = document.getElementById('umumThemeToggle');
+        const toggleIcon = document.getElementById('umumThemeIcon');
+        const root = document.documentElement;
+
+        function applyThemeUI(isDark) {
+            if (!toggleBtn || !toggleIcon) return;
+            if (isDark) {
+                toggleIcon.className = 'fas fa-sun text-warning fs-6';
+                toggleBtn.setAttribute('title', 'Kunduzgi rejim');
+                toggleBtn.setAttribute('aria-label', 'Kunduzgi rejimni yoqish');
+                toggleBtn.style.borderColor = 'rgba(255, 193, 7, 0.55)';
+                toggleBtn.style.background = 'rgba(255, 193, 7, 0.14)';
+            } else {
+                toggleIcon.className = 'fas fa-moon text-white fs-6';
+                toggleBtn.setAttribute('title', 'Tungi rejim');
+                toggleBtn.setAttribute('aria-label', 'Tungi rejimni yoqish');
+                toggleBtn.style.borderColor = 'rgba(255, 255, 255, 0.25)';
+                toggleBtn.style.background = 'rgba(255, 255, 255, 0.08)';
+            }
+        }
+
+        const initialDark = root.getAttribute('data-bs-theme') === 'dark';
+        applyThemeUI(initialDark);
+
+        if (!toggleBtn) return;
+
+        toggleBtn.addEventListener('click', function () {
+            const currentlyDark = root.getAttribute('data-bs-theme') === 'dark';
+            const nextDark = !currentlyDark;
+
+            root.classList.add('umum-theme-transition');
+            toggleBtn.classList.add('is-spinning');
+
+            if (nextDark) {
+                root.setAttribute('data-bs-theme', 'dark');
+                try { localStorage.setItem('umum_theme', 'dark'); } catch (e) {}
+            } else {
+                root.removeAttribute('data-bs-theme');
+                try { localStorage.setItem('umum_theme', 'light'); } catch (e) {}
+            }
+
+            applyThemeUI(nextDark);
+
+            setTimeout(function () {
+                toggleBtn.classList.remove('is-spinning');
+                root.classList.remove('umum-theme-transition');
+            }, 420);
+        });
+    }
 
     /**
      * 1. Highlight the current page's nav link accurately for the animated underline
