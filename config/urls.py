@@ -75,7 +75,6 @@ urlpatterns = [
     path('favorites/', include('apps.favorites.urls.web')),
     path('search/', include('apps.search.urls')),
     path('chats/', include('apps.chats.urls.web')),
-    path('payments/', include('apps.payments.urls.web')),
     path('notifications/', include('apps.notifications.urls.web')),
     path('ai-assistant/', include('apps.ai_assistant.urls.web')),
 ]

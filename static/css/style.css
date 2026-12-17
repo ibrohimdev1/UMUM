@@ -192,13 +192,14 @@ body {
     overflow: hidden;
 }
 
-/* Animated Ken Burns Hero Background */
+/* Animated Hero Background Gradient */
 .hero-fullscreen::before {
     content: '';
     position: absolute;
     inset: -20px;
-    background: linear-gradient(180deg, rgba(8, 15, 30, 0.72) 0%, rgba(8, 15, 30, 0.86) 100%),
-                url('/static/images/hero-banner.jpg') center center / cover no-repeat;
+    background: radial-gradient(circle at 20% 25%, rgba(13, 110, 253, 0.28) 0%, transparent 50%),
+                radial-gradient(circle at 80% 75%, rgba(255, 193, 7, 0.16) 0%, transparent 45%),
+                linear-gradient(160deg, #080f1e 0%, #0d1d38 55%, #070e1c 100%);
     animation: umumKenBurns 22s ease-in-out infinite alternate;
     z-index: 0;
     will-change: transform;

@@ -94,11 +94,6 @@
                 <h3 class="fw-bold text-primary mb-3">{{ listing.formatted_price }} UZS</h3>
 
                 <div class="d-grid gap-2 mb-4">
-                    <!-- Buy via Payme -->
-                    <a href="{% url 'payment_checkout' listing.id %}" class="btn btn-success btn-lg fw-bold rounded-pill shadow-sm btn-shimmer">
-                        <i class="fas fa-credit-card me-2"></i> Payme orqali sotib olish
-                    </a>
-
                     <!-- Start Chat -->
                     <a href="{% url 'chat_start' listing.id %}" class="btn btn-primary btn-lg fw-bold rounded-pill shadow-sm">
                         <i class="fas fa-comments me-2"></i> Sotuvchiga yozish

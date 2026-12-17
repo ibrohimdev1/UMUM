@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 *.so
 .Python
+.venv/
 env/
 venv/
 ENV/
@@ -29,8 +30,6 @@ local_settings.py
 db.sqlite3
 db.sqlite3-journal
 /media/*
-!/media/listings/
-!/media/listings/**
 /static_collected/
 
 # Environment & Secrets
